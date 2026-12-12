@@ -1,22 +1,15 @@
-<mat-card class="p-4 transition-all" [class.bg-slate-50]="categoryConfirmed()">
-  
-
+<mat-card class="step-card" [class.is-done]="categoryConfirmed()">
   @if (!categoryConfirmed()) {
-    <div class="flex items-center justify-between mb-4">
-        <h3 class="text-sm font-bold text-slate-500 uppercase tracking-tight">
-        Step 3: Variant Category
-        </h3>
-    </div>
+    <h3 class="step-title">Step 3: Variant Category</h3>
     <div class="category-grid">
-        @for (cat of categories; track cat) {
-            <button mat-stroked-button 
-                    class="category-btn"
-                    [class.active-btn]="selectedCategory() === cat"
-                    (click)="selectCategory(cat)">
-            {{ formatCategoryLabel(cat) }}
-            </button>
-        }
-        </div>
+      @for (cat of categories; track cat) {
+        <button type="button" class="category-btn"
+                [class.active-btn]="selectedCategory() === cat"
+                (click)="selectCategory(cat)">
+          {{ formatCategoryLabel(cat) }}
+        </button>
+      }
+    </div>
   } @else {
        <div class="confirmed-badge">
             <div class="data-info">

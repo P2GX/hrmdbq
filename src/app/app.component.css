@@ -1,236 +1,119 @@
 .sidenav-container {
   height: 100vh;
-  background-color: #f4f8fb; 
+  background-color: var(--app-bg);
   position: relative;
   overflow: hidden;
 }
 
-html,
-body {
-  height: 100%;
-  margin: 0;
-}
-
+/* ---------- Sidebar ---------- */
 .sidenav {
-  overflow-x: hidden;
-  overflow-y: hidden;
+  overflow: hidden;
   width: 16rem;
-  background-color: #ffffff; /* Crisp white sidebar */
-  border-right: 1px solid #e1ecf4; /* Subtle ice-blue border */
-  color: #2c3e50;
+  background-color: var(--app-surface);
+  border-right: 1px solid var(--app-border);
+  color: var(--app-text);
   transition: width 0.25s ease-in-out;
 }
 
 .sidenav-header {
-  padding: 1rem;
-  background: #ffffff;
-  color: #2c3e50;
+  padding: var(--app-space-4);
+  background: var(--app-surface);
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);
+  gap: var(--app-space-2);
+  border-bottom: 1px solid var(--app-border);
   overflow: hidden;
-  border-bottom: 1px solid #eef3f7;
-}
-
-.sidenav.collapsed {
-  width: 72px; /* Standard collapsed width for Material */
 }
 
 .logo-title {
-    display: flex;
-    align-items: center;
-    padding: 0 0.5rem;
-    overflow: hidden; /* Prevents text from leaking out during animation */
-    white-space: nowrap; 
-    gap: 12px;
-
-    .logo-icon {
-      margin: 0;
-        width: 36px;  
-        height: 36px;
-        flex-shrink: 0; 
-    }
-
-    .logo-text {
-        margin: 0;
-        font-size: 1.2rem;
-        font-weight: 700;
-        letter-spacing: 1px;
-        color: #1e293b;
-        transition: opacity 0.3s ease;
-    }
+  display: flex;
+  align-items: center;
+  gap: var(--app-space-3);
+  padding: 0 var(--app-space-2);
+  overflow: hidden;
+  white-space: nowrap;
 }
-
-.sidenav-header h2 {
+.logo-icon { width: 36px; height: 36px; flex-shrink: 0; margin: 0; }
+.logo-text {
   margin: 0;
-  font-weight: 300;
-  font-size: 1.3rem;
+  font-size: var(--app-text-lg);
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--app-primary);
 }
 
-/* ==================================================== */
-/* Navigation Links & States                            */
-/* ==================================================== */
+.menu-button { color: var(--app-primary); }
+
+/* ---------- Navigation ---------- */
+.mdc-list { padding: var(--app-space-2); }
 
 .nav-item {
   margin: 6px 10px;
-  border-radius: 8px;
-  color: #475569 !important; /* Visible clean slate-blue for unselected links */
-  white-space: nowrap; 
+  width: auto;
+  border-radius: 2em;
+  color: var(--app-text-muted) !important;
+  white-space: nowrap;
   overflow: hidden;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
-
-.nav-item:hover {
-  background-color: #f0f7ff; /* Soft cheerful light blue hover */
-  color: #0284c7 !important;
-}
-
-.nav-item:hover mat-icon {
-  color: #0284c7 !important;
-}
-
 .nav-item mat-icon {
-  color: #64748b !important; /* Visible icon color for unselected links */
-  margin-right: 12px;
+  color: var(--app-text-muted) !important;
+  margin-right: var(--app-space-3);
   font-size: 20px;
   align-content: center;
 }
-
 .nav-item span[matListItemTitle] {
-  color: #334155 !important; /* Clearly visible text for unselected links */
+  color: var(--app-text) !important;
   font-weight: 400;
 }
 
-/* Stronger Active State */
-.active-link {
-  background-color: #bae6fd !important; /* Stronger vibrant light-blue highlight */
-  color: #0369a1 !important;            /* Deep prominent blue */
-  font-weight: 600 !important;
-}
+.nav-item:hover { background-color: var(--app-primary-soft); }
+.nav-item:hover mat-icon,
+.nav-item:hover span[matListItemTitle] { color: var(--app-primary) !important; }
 
+.active-link { background-color: var(--app-primary) !important; }
+.active-link mat-icon,
 .active-link span[matListItemTitle] {
-  color: #0369a1 !important;
+  color: var(--app-on-primary) !important;
   font-weight: 600 !important;
 }
 
-.active-link mat-icon {
-  color: #0369a1 !important;            /* Deep prominent icon color */
-}
-
-/* Dividers */
 mat-divider {
-  border-top-color: #e2e8f0 !important;
-  margin: 8px 16px;
+  border-top-color: var(--app-border) !important;
+  margin: var(--app-space-2) var(--app-space-4);
 }
 
-/* Main Content Area */
+/* ---------- Collapsed (mini) sidebar ---------- */
+.sidenav.collapsed { width: 4.5rem !important; }
+.sidenav.collapsed .logo-title,
+.sidenav.collapsed span[matListItemTitle] { display: none !important; }
+.sidenav.collapsed .sidenav-header { padding: var(--app-space-4) 0; justify-content: center; }
+.sidenav.collapsed .nav-item { width: 3.5rem; margin: var(--app-space-1) auto; padding: 0; justify-content: center; }
+.sidenav.collapsed .nav-item mat-icon { margin-right: 0; }
+
+/* ---------- Main area ---------- */
 .main-content {
-  background-color: #f8fafc; /* Crisp clean canvas */
-  color: #1e293b;
+  background-color: var(--app-bg);
+  color: var(--app-text);
   display: flex;
   flex-direction: column;
 }
-
 .content {
   flex: 1;
-  background-color: #f8fafc;
+  height: 100%;
+  background-color: var(--app-bg);
   container-type: inline-size;
   overflow-x: hidden;
-  height: 100%;
   padding-top: 0;
 }
 
-.mdc-list {
-  padding: 0.5em;
-}
-
-a.nav-item {
-  width: auto;
-  border-radius: 2em;
-}
-
-/* ==================================================== */
-/* Mini-sidebar state when class 'collapsed' is applied */
-/* ==================================================== */
-
-.sidenav.collapsed {
-  width: 4.5rem !important;
-}
-
-/* Hide text and logo inside the sidebar when collapsed */
-.sidenav.collapsed .logo-title,
-.sidenav.collapsed span[matListItemTitle] {
-  display: none !important;
-}
-
-/* Center elements in the collapsed sidebar */
-.sidenav.collapsed .sidenav-header {
-  padding: 1rem 0;
-  justify-content: center;
-}
-
-.sidenav.collapsed .nav-item {
-  width: 3.5rem;
-  margin: 4px auto;
-  padding: 0;
-  justify-content: center;
-}
-
-.sidenav.collapsed .nav-item mat-icon {
-  margin-right: 0;
-}
-
-/* ==================================================== */
-
-.menu-button {
-  color: #0284c7;
-}
-
-::ng-deep.mat-drawer-inner-container {
-  overflow: hidden !important;
-  max-width: 100%;
-}
-
-.content-analysis {
-  padding: 12px !important;
-  overflow-x: auto !important;
-  overflow-y: auto !important;
-  background-color: red !important; /* Left as requested/debug */
-  height: 100vh;
-}
-
+/* ---------- Global overrides (kept from the old file) ---------- */
+::ng-deep .mat-drawer-inner-container { overflow: hidden !important; max-width: 100%; }
 ::ng-deep h1 {
-  margin: 1rem;
-  font-size: 2.0rem;
+  margin: var(--app-space-4);
+  font-size: 2rem;
   font-weight: 400;
-  color: #0284c7;
+  color: var(--app-primary);
 }
-
-::ng-deep .page-header {
-  display: flex;
-  flex-direction: column;
-  padding: 0 5vw 0rem 5vw;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
-  margin-bottom: 1rem;
-  background-color: #ffffff;
-}
-
-::ng-deep h1.page-title {
-  margin-bottom: 1rem;
-}
-
-.mat-divider {
-  margin: 1rem 0.5rem;
-  color: #cbd5e1;
-}
-
-::ng-deep.mat-mdc-button .mat-mdc-button-persistent-ripple::before {
-  color: #ffffff;
-}
-
-::ng-deep.mat-snack-bar-container-animations-enabled {
-  background-color: #ffffff !important;
-  opacity: 0.95 !important;
-  box-shadow: rgba(0, 0, 0, 0.1) 0px 0.13rem 0.3rem;
-}
+::ng-deep h1.page-title { margin-bottom: var(--app-space-4); }
+::ng-deep .mat-mdc-button .mat-mdc-button-persistent-ripple::before { color: #ffffff; }

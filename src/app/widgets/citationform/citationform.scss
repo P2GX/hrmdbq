@@ -1,42 +1,66 @@
-.citation-form-container.compact {
-  max-width: 500px; // Keep it narrow
-  
-  // Shrink the Material Form Field height
-  ::ng-deep .mat-mdc-form-field-infix {
-    min-height: 36px !important;
-    padding-top: 4px !important;
-    padding-bottom: 4px !important;
-  }
+.citation-form { max-width: 560px; display: flex; flex-direction: column; gap: var(--app-space-3); }
 
-  // Segmented Control styling
-  .segmented-control {
-    border-radius: 4px;
-    overflow: hidden;
-    
-    .segment-btn {
-      padding: 0 4px;
-      background: white;
-      border-color: #e2e8f0;
-      color: #64748b;
-      transition: all 0.2s;
-
-      &:not(:last-child) { border-right: none; }
-      
-      &.active {
-        background: #3f51b5; // Primary color
-        color: white;
-        border-color: #3f51b5;
-      }
-      
-      &:hover:not(.active) {
-        background: #f1f5f9;
-      }
-    }
-  }
-
-  .row-label {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
+.form-top { display: grid; grid-template-columns: 1fr 1fr; gap: var(--app-space-3); align-items: start; }
+.dense-field ::ng-deep .mat-mdc-form-field-infix {
+  min-height: 36px !important;
+  padding-top: 4px !important;
+  padding-bottom: 4px !important;
 }
+
+.found-banner {
+  display: flex;
+  align-items: center;
+  gap: var(--app-space-1);
+  padding: var(--app-space-1) var(--app-space-2);
+  background: var(--app-success-soft);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-sm);
+  color: var(--app-success);
+  font-size: var(--app-text-sm);
+}
+.found-banner span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-style: italic; }
+.found-banner mat-icon { flex-shrink: 0; width: 16px; height: 16px; font-size: 16px; }
+
+.evidence-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px var(--app-space-4);
+  padding-top: var(--app-space-3);
+  border-top: 1px solid var(--app-border);
+}
+.evidence-row { display: flex; align-items: center; gap: var(--app-space-2); height: 32px; }
+.row-label {
+  flex-shrink: 0;
+  width: 96px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--app-text-muted);
+}
+
+.segmented-control {
+  display: flex;
+  flex: 1;
+  height: 26px;
+  overflow: hidden;
+  background: var(--app-surface);
+  border: 1px solid var(--app-border-strong);
+  border-radius: var(--app-radius-sm);
+}
+.segment-btn {
+  flex: 1;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--app-text-muted);
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.segment-btn + .segment-btn { border-left: 1px solid var(--app-border); }
+.segment-btn:hover:not(.active) { background: var(--app-surface-alt); }
+.segment-btn.active { background: var(--app-primary); color: var(--app-on-primary); }

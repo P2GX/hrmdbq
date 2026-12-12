@@ -17,6 +17,7 @@ import { GeneStepResult } from '../widgets/genecuration/genesymbolcuration';
 import { MatIconModule } from "@angular/material/icon";
 import { NotificationService } from '../service/notification.service';
 import { MatProgressSpinnerModule } from "@angular/material/progress-spinner";
+import { MatTooltipModule } from '@angular/material/tooltip';
 
 /* This widget can validate small HGVS variants (e.g., small number of nucleotides, "c."("n.")),
 structural variants (symbolic, e.g., DEL ex3), and intergenic variants (not located in transcripts,
@@ -63,7 +64,8 @@ type VariantMode = 'HGVS' | 'SV' | 'IG';
   standalone: true,
   imports: [CommonModule, FormsModule, MatButtonModule,
     MatCardModule, MatCheckboxModule, MatInputModule, MatFormFieldModule,
-    MatOption, MatSelectModule, MatButtonToggleModule, MatIconModule, MatProgressSpinnerModule],
+    MatOption, MatSelectModule, MatButtonToggleModule, MatIconModule, MatProgressSpinnerModule,
+  MatTooltipModule],
   templateUrl: './addvariant.component.html',
   styleUrl: './addvariant.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

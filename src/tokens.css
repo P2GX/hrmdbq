@@ -1,0 +1,46 @@
+:root {
+  /* brand */
+  --app-primary: #003754;
+  --app-primary-hover: #335F76;
+  --app-on-primary: #ffffff;
+  --app-primary-soft: #E5EBEE;       /* tint for chips, selected rows */
+  --app-accent: #EA5451;
+  --app-accent-soft: #FBDDDC;
+  --app-danger: #AF1821;
+  --app-danger-soft: #EFD1D3;
+  --app-success: #2e7d32;
+  --app-success-soft: #e8f5e9;
+  --app-warning: #9D7220;
+  --app-warning-soft: #EBE3D2;
+
+  /* neutrals */
+  --app-bg: #f2f3f5;                 /* page background */
+  --app-surface: #ffffff;            /* cards, sidebar */
+  --app-surface-alt: #f8fafc;        /* table headers, hover rows */
+  --app-text: #1e293b;
+  --app-text-muted: #64748b;
+  --app-border: #e2e8f0;
+  --app-border-strong: #cbd5e1;
+
+  /* spacing (4px scale) */
+  --app-space-1: 4px;
+  --app-space-2: 8px;
+  --app-space-3: 12px;
+  --app-space-4: 16px;
+  --app-space-6: 24px;
+  --app-space-8: 32px;
+
+  /* shape and elevation */
+  --app-radius-sm: 4px;
+  --app-radius: 8px;
+  --app-radius-pill: 999px;
+  --app-shadow-1: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --app-shadow-2: 0 4px 12px rgba(0, 0, 0, 0.12);
+
+  /* type */
+  --app-font: Roboto, "Trebuchet MS", sans-serif;
+  --app-font-mono: "Roboto Mono", ui-monospace, monospace;
+  --app-text-sm: 0.8rem;
+  --app-text-md: 1rem;
+  --app-text-lg: 1.2rem;
+}

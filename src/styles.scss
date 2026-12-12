@@ -1,5 +1,5 @@
 @use "material-symbols";
-@import "@angular/material/prebuilt-themes/indigo-pink.css";
+
 
 html, body { height: 100%; }
 body { margin: 0; font-family: "Trebuchet MS", Trebuchet, sans-serif; }
@@ -50,57 +50,7 @@ body { margin: 0; font-family: "Trebuchet MS", Trebuchet, sans-serif; }
     --font-highlight: 1.2rem;
 }
 
-/* ===== Shared Button ===== */
-.button {
-    background-color: var(--md-sys-color-primary);
-    color: var(--md-sys-color-on-primary);
-    border-radius: 3em;
-    width: 14rem;
-    height: 3.5rem;
-    border: none;
-    font-size: var(--font-highlight);
-    font-weight: 400;
-    cursor: pointer;
-    box-shadow: 0 0.2em 0.5em rgba(0, 0, 0, 0.2);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 0.5rem;
-    transition: all 0.2s ease;
-}
 
-.button:hover:not(:disabled) {
-    background-color: var(--md-sys-color-primary-hover);
-    box-shadow: 0 0.3em 0.7em rgba(0, 0, 0, 0.3);
-}
-
-.button:disabled {
-    background-color: var(--md-sys-color-outline);
-    color: var(--md-sys-color-on-primary-container);
-    cursor: not-allowed;
-    box-shadow: none;
-}
-
-/* Animated Icon */
-.button .icon {
-    transition: 0.4s ease;
-    width: 0;
-    position: relative;
-    right: -0.3em;
-    opacity: 0;
-    font-size: 1.4rem;
-    color: var(--md-sys-color-on-primary);
-}
-
-.button:hover:not(:disabled) .icon {
-    right: 0;
-    opacity: 1;
-    width: 1.2em;
-}
-
-.disabled-state {
-    opacity: 0.6;
-}
 
 /* ===== Shared Action Button Container ===== */
 .action-button-container {
@@ -243,60 +193,80 @@ body { margin: 0; font-family: "Trebuchet MS", Trebuchet, sans-serif; }
   margin: 5px;
 }
 
-.btn-action {
-  /* Layout & Spacing */
-  display: inline-flex;
+
+.error-snackbar   { --mat-snack-bar-container-color: var(--app-danger);  --mat-snack-bar-supporting-text-color: #fff; --mat-snack-bar-button-color: #fff; }
+.success-snackbar { --mat-snack-bar-container-color: var(--app-success); --mat-snack-bar-supporting-text-color: #fff; --mat-snack-bar-button-color: #fff; }
+.warning-snackbar { --mat-snack-bar-container-color: var(--app-warning); --mat-snack-bar-supporting-text-color: #fff; --mat-snack-bar-button-color: #fff; }
+
+/* ===== Wizard steps ===== */
+.step-card {
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius);
+  box-shadow: var(--app-shadow-1);
+  padding: var(--app-space-4);
+  transition: background 0.2s;
+}
+.step-card.is-done { background: var(--app-surface-alt); }
+
+.step-title {
+  margin: 0 0 var(--app-space-3);
+  display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 8px;
-  margin: 5px; /* Your requested 5px margin */
-  padding: 6px 16px;
-  
-  /* Sizing - Prevents unwanted growth */
-  height: 36px; 
-  box-sizing: border-box;
-  vertical-align: middle;
+  gap: var(--app-space-2);
+  font-size: var(--app-text-sm);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--app-text-muted);
+}
+.step-title mat-icon { color: var(--app-primary); }
 
-  /* Look & Feel */
-  background-color: #f8fafc;
-  color: #475569;
-  border: 1px solid #e2e8f0;
-  border-radius: 6px;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  
-  /* Smooth interaction */
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  white-space: nowrap;
+.step-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--app-space-2);
+  margin-top: var(--app-space-4);
+  padding-top: var(--app-space-3);
+  border-top: 1px solid var(--app-border);
+}
 
-  &:hover {
-    background-color: #f1f5f9;
-    border-color: #cbd5e1;
-    color: #1e293b;
-    transform: translateY(-1px);
-    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-  }
+/* A finished step collapses into this badge */
+.confirmed-badge {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--app-space-3);
+  padding: var(--app-space-2) var(--app-space-4);
+  background: var(--app-success-soft);
+  border: 1px solid var(--app-border);
+  border-left: 4px solid var(--app-success);
+  border-radius: var(--app-radius);
+  animation: app-fade-in 0.3s ease-in;
+}
+.confirmed-badge .data-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--app-space-2) var(--app-space-3);
+  min-width: 0;
+}
+.confirmed-badge .label { color: var(--app-text-muted); font-size: var(--app-text-sm); }
+.confirmed-badge strong { font-weight: 600; }
+.success-icon { color: var(--app-success); }
 
-  &:active {
-    transform: translateY(0);
-    background-color: #e2e8f0;
-  }
+/* Gene step when no gene is chosen */
+.search-section {
+  padding: var(--app-space-4);
+  background: var(--app-surface);
+  border-left: 4px solid var(--app-primary);
+  border-radius: var(--app-radius);
+  box-shadow: var(--app-shadow-1);
+}
+.search-row { display: flex; align-items: center; justify-content: space-between; gap: var(--app-space-4); flex-wrap: wrap; }
+.search-row p { margin: 0; }
 
-  &:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-    transform: none;
-  }
-
-  /* Success/Primary variant if needed */
-  &.primary {
-    background-color: #6366f1;
-    border-color: #4f46e5;
-    color: white;
-
-    &:hover {
-      background-color: #4f46e5;
-    }
-  }
+@keyframes app-fade-in {
+  from { opacity: 0; transform: translateY(-5px); }
+  to   { opacity: 1; transform: translateY(0); }
 }

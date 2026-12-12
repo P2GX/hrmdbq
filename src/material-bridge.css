@@ -1,0 +1,16 @@
+:root {
+  --mat-sys-primary: var(--app-primary);
+  --mat-sys-on-primary: var(--app-on-primary);
+  --mat-sys-primary-container: var(--app-primary-soft);
+  --mat-sys-on-primary-container: var(--app-primary);
+  --mat-sys-secondary: var(--app-accent);
+  --mat-sys-tertiary: var(--app-danger);
+  --mat-sys-error: var(--app-danger);
+  --mat-sys-surface: var(--app-surface);
+  --mat-sys-background: var(--app-bg);
+  --mat-sys-on-surface: var(--app-text);
+  --mat-sys-on-surface-variant: var(--app-text-muted);
+  --mat-sys-outline: var(--app-border-strong);
+  --mat-sys-outline-variant: var(--app-border);
+  --mat-sys-surface-container-low: var(--app-surface-alt);
+}

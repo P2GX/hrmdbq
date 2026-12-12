@@ -1,213 +1,129 @@
-/* Container & Widget Structure */
+/* ---------- Page card ---------- */
 .widget-card {
-  padding: 1.5rem;
-  background: var(--bg-card, #ffffff);
-  border-radius: 8px;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  max-width: 1400px;
+  margin: var(--app-space-6) auto;
+  padding: var(--app-space-6);
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius);
+  box-shadow: var(--app-shadow-1);
 }
 
 .header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 1rem;
+  margin-bottom: var(--app-space-4);
 }
+.header h2 { margin: 0; font-size: 1.25rem; font-weight: 600; color: var(--app-primary); }
 
-.header h2 {
-  margin: 0;
-  font-size: 1.25rem;
-  font-weight: 600;
-  color: #0f172a;
-}
-
+.summary-row-container { display: flex; align-items: center; margin: var(--app-space-4) 0; }
 .summary-badge {
-  margin: 1rem 0;
-  padding: 0.5rem 0.85rem;
-  background-color: #f0fdf4; /* Soft green background for tracking */
-  border: 1px solid #bbf7d0;
-  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  padding: var(--app-space-2) var(--app-space-3);
+  background: var(--app-primary-soft);
+  border-radius: var(--app-radius);
   font-size: 0.875rem;
-  color: #166534;
-  display: inline-block;
+  color: var(--app-primary);
 }
 
-.controls {
-  margin-bottom: 1.25rem;
-}
-
-/* * High-Density Matrix Table Framework 
- * Optimized for horizontal scrolling across wide genomics datasets
- */
+/* ---------- Matrix table ---------- */
 .matrix-table-container {
   max-width: 100%;
-  max-height: 500px; /* Adjust based on your Tauri layout height */
-  overflow: auto;    /* Crucial for desktop dual-axis scrolling */
-  border: 1px solid #e2e8f0;
-  border-radius: 6px;
-  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+  max-height: calc(100vh - 300px);
+  min-height: 240px;
+  overflow: auto;
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius);
 }
 
 .matrix-table {
   width: 100%;
-  border-collapse: separate; /* Required for sticky borders to overlay correctly */
+  border-collapse: separate;     /* needed so sticky cells keep their borders */
   border-spacing: 0;
-  font-size: 0.8125rem;      /* Condensed font size for multi-column layout */
+  font-size: 0.8125rem;
   line-height: 1.25rem;
 }
 
-/* --- Header Row Rules --- */
 .matrix-table th {
   position: sticky;
   top: 0;
-  background-color: #f8fafc;
-  color: #475569;
-  font-weight: 600;
-  padding: 0.65rem 0.75rem;
-  border-bottom: 2px solid #cbd5e1;
-  border-right: 1px solid #e2e8f0;
-  white-space: nowrap;
   z-index: 2;
+  padding: 0.65rem 0.75rem;
+  background: var(--app-surface-alt);
+  color: var(--app-text-muted);
+  font-weight: 600;
+  white-space: nowrap;
+  border-bottom: 2px solid var(--app-border-strong);
+  border-right: 1px solid var(--app-border);
 }
-
-/* --- Body Data Rules --- */
 .matrix-table td {
   padding: 0.5rem 0.75rem;
-  border-bottom: 1px solid #f1f5f9;
-  border-right: 1px solid #f8fafc;
-  color: #334155;
+  color: var(--app-text);
   white-space: nowrap;
+  border-bottom: 1px solid var(--app-border);
+  border-right: 1px solid var(--app-surface-alt);
 }
+.matrix-table tbody tr:hover td { background: var(--app-primary-soft); }
 
-.matrix-table tbody tr:hover td {
-  background-color: #f8fafc !important; /* Highlight full row on hover */
-}
-
-/* --- Sticky Gene Column (Left Side Anchor) --- */
+/* left anchor: gene column */
 .matrix-table .sticky-col {
   position: sticky;
   left: 0;
-  background-color: #ffffff;
-  border-right: 2px solid #cbd5e1 !important; 
-  box-shadow: 2px 0 5px -2px rgba(0,0,0,0.05);
   z-index: 3;
+  background: var(--app-surface);
+  border-right: 2px solid var(--app-border-strong);
 }
+.matrix-table th.sticky-col { z-index: 4; background: var(--app-primary-soft); }
 
-/* Intersecting Header Block (Top-Left Cell needs highest stack priority) */
-.matrix-table th.sticky-col {
-  z-index: 4;
-  background-color: #f1f5f9;
-}
-
-/* --- Sticky Totals Column (Right Side Anchor) --- */
+/* right anchor: totals column */
 .total-header, .total-cell {
   position: sticky;
   right: 0;
-  background-color: #f8fafc;
-  border-left: 2px solid #cbd5e1 !important;
   z-index: 3;
+  background: var(--app-surface-alt);
+  border-left: 2px solid var(--app-border-strong);
 }
+.matrix-table th.total-header { z-index: 4; background: var(--app-primary-soft); }
 
-.matrix-table th.total-header {
-  z-index: 4;
-  background-color: #f1f5f9;
-}
-
-/* --- Data Specific Polish --- */
-.gene-symbol {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+/* bottom anchor: totals row */
+.matrix-table tfoot td {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  background: var(--app-surface-alt);
+  border-top: 2px solid var(--app-border-strong);
   font-weight: 700;
-  color: #0f172a;
 }
+.matrix-table tfoot .sticky-col { z-index: 3; background: var(--app-surface-alt); }
+.matrix-table tfoot .total-cell { z-index: 3; }
 
-.class-header {
-  font-size: 0.75rem;
-  letter-spacing: 0.025em;
-  text-transform: capitalize;
-}
+/* ---------- Cell polish ---------- */
+.gene-symbol { font-family: var(--app-font-mono); font-weight: 700; color: var(--app-text); }
+.class-header { font-size: 0.75rem; letter-spacing: 0.025em; }
+.count-cell { min-width: 80px; font-variant-numeric: tabular-nums; font-weight: 500; }
+.total-cell { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--app-primary); }
+.matrix-table .zero-count { color: var(--app-border-strong); font-weight: 300; }
 
-.count-cell {
-  font-variant-numeric: tabular-nums; /* Keeps grid numerical structures aligned perfectly */
-  font-weight: 500;
-  min-width: 80px;
-}
-
-.total-cell {
-  font-variant-numeric: tabular-nums;
-  font-weight: 700;
-  color: #1e40af; /* Bold indigo accents for totals */
-}
-
-/* Dim down the noise: variants with 0 counts pull back visually */
-.zero-count {
-  color: #cbd5e1 !important;
-  font-weight: 300 !important;
-}
-
-/* --- State Blocks --- */
+/* ---------- Empty / loading ---------- */
 .loading-state, .empty-state {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   padding: 3rem 1rem;
-  color: #64748b;
+  color: var(--app-text-muted);
   text-align: center;
 }
-
 .empty-state mat-icon {
-  font-size: 48px;
   width: 48px;
   height: 48px;
-  color: #cbd5e1;
-  margin-bottom: 0.75rem;
+  margin-bottom: var(--app-space-3);
+  font-size: 48px;
+  color: var(--app-border-strong);
 }
 
-/* Global Helpers */
 .text-center { text-align: center; }
 .text-right  { text-align: right; }
-.text-muted  { color: #94a3b8; }
-
-.summary-row-container {
-  display: flex;
-  align-items: center;
-  gap: 5px; 
-  margin: 1rem 0;
-}
-
-.summary-badge {
-  margin: 0; 
-  padding: 0.5rem 0.85rem;
-  background-color: #f0fdf4;
-  border: 1px solid #bbf7d0;
-  border-radius: 6px;
-  font-size: 0.875rem;
-  color: #166534;
-  
-  /* Lock the box sizing behavior so both elements resolve heights identically */
-  box-sizing: border-box; 
-  display: inline-flex;
-  align-items: center;
-}
-
-/* Custom override to scale up the material button size matching the badge */
-.tall-jump-btn {
-  /* Match the standard line height and padding layout profile of the badge */
-  height: 36px !important; 
-  line-height: 34px !important; /* Account for the 1px top/bottom border wrapper */
-  font-size: 0.875rem !important;
-  border-radius: 6px !important; /* Uniform corner matching */
-  padding: 0 1rem !important;
-  
-  display: inline-flex !important;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-}
-
-
-.tall-jump-btn mat-icon {
-  margin-right: 4px;
-  font-size: 18px;
-  width: 18px;
-  height: 18px;
-}
+.text-muted  { color: var(--app-text-muted); }

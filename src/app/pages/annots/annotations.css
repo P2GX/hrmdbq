@@ -1,52 +1,153 @@
-.resources-section {
-  background: white;
-  padding: 16px;
-  border-radius: 8px;
-  margin-bottom: 24px;
+/* ---------- Page frame ---------- */
+.curation-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: var(--app-space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-4);
+}
+.curation-container > * { margin: 0; }   /* cancels the global "> * { margin: 5px }" */
+
+.card {
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius);
+  box-shadow: var(--app-shadow-1);
+  padding: var(--app-space-4);
+}
+.card h3 {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--app-space-2);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--app-text);
 }
 
+.table-header,
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--app-space-4);
+}
+.table-header h2 {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--app-space-2);
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: var(--app-primary);
+}
+.actions { display: flex; align-items: center; gap: var(--app-space-3); }
+
+.unsaved-indicator {
+  padding: 2px 10px;
+  border-radius: var(--app-radius-pill);
+  background: var(--app-danger-soft);
+  color: var(--app-danger);
+  font-size: var(--app-text-sm);
+  font-weight: 600;
+}
+
+.text-muted { color: var(--app-text-muted); font-style: italic; }
+
+/* ---------- External resources ---------- */
 .resource-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 16px;
+  gap: var(--app-space-3);
+  margin-top: var(--app-space-3);
 }
-
 .resource-link {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 12px;
-  background: #e3f2fd;
-  color: #1976d2;
-  text-decoration: none;
-  border-radius: 20px;
+  padding: 6px var(--app-space-3);
+  border-radius: var(--app-radius-pill);
+  background: var(--app-primary-soft);
+  color: var(--app-primary);
   font-size: 13px;
   font-weight: 500;
-  transition: background 0.2s;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
 }
+.resource-link:hover { background: var(--app-primary); color: var(--app-on-primary); }
+.resource-link mat-icon { font-size: 16px; width: 16px; height: 16px; }
 
-.resource-link:hover {
-  background: #bbdefb;
+/* ---------- Notes ---------- */
+.notes-grid { display: block; margin-top: var(--app-space-3); }
+.note-body { margin: 0; white-space: pre-wrap; color: var(--app-text); }
+
+/* ---------- Variant table ---------- */
+.table-wrapper {
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius);
+  box-shadow: var(--app-shadow-1);
+  overflow: auto;
 }
-
-.resource-inputs {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-  border-top: 1px solid #eee;
-  padding-top: 12px;
+table { width: 100%; }
+.mat-mdc-header-cell {
+  background: var(--app-surface-alt);
+  color: var(--app-text-muted);
+  font-weight: 600;
 }
+.mat-mdc-row { height: 44px; }
+.mat-mdc-row:hover { background: var(--app-surface-alt); }
 
-.unsaved-indicator {
-  color: #f44336;
+.variant-code {
+  padding: 2px 6px;
+  border-radius: var(--app-radius-sm);
+  background: var(--app-surface-alt);
+  font-family: var(--app-font-mono);
   font-size: 12px;
-  font-weight: bold;
-  margin-right: 10px;
-  text-transform: uppercase;
 }
+.row-actions { display: flex; justify-content: flex-end; gap: var(--app-space-1); }
 
-.text-muted {
-  color: #888;
-  font-style: italic;
+.category-badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: var(--app-radius-pill);
+  background: var(--app-surface-alt);
+  border: 1px solid var(--app-border);
+  color: var(--app-text-muted);
+  font-size: 12px;
+  font-weight: 500;
 }
+/* regulatory elements */
+.category-badge[data-type="promoter"],
+.category-badge[data-type="enhancer"],
+.category-badge[data-type="ICR"]  { background: var(--app-primary-soft); border-color: transparent; color: var(--app-primary); }
+/* UTRs */
+.category-badge[data-type="utr5"],
+.category-badge[data-type="utr3"] { background: var(--app-warning-soft); border-color: transparent; color: var(--app-warning); }
+/* non-coding RNA genes */
+.category-badge[data-type="microRNA"],
+.category-badge[data-type="lncRNA"],
+.category-badge[data-type="tRNA"],
+.category-badge[data-type="snRNA"],
+.category-badge[data-type="snoRNA"] { background: var(--app-accent-soft); border-color: transparent; color: var(--app-danger); }
+
+/* ---------- Empty states ---------- */
+.empty-state { padding: var(--app-space-8); text-align: center; color: var(--app-text-muted); }
+
+.no-workspace-state {
+  max-width: 480px;
+  margin: var(--app-space-8) auto;
+  padding: var(--app-space-8);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--app-space-3);
+  text-align: center;
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius);
+  box-shadow: var(--app-shadow-1);
+}
+.no-workspace-state h2 { margin: 0; }
+.no-workspace-state mat-icon { font-size: 40px; width: 40px; height: 40px; }

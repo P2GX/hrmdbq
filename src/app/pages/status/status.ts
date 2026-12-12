@@ -8,7 +8,7 @@ import { CurationStats, VariantClass } from '../../service/models';
 import { ConfigService } from '../../service/configService';
 import { NotificationService } from '../../service/notification.service';
 import { GeneCurationStats } from '../../service/variant_models';
-
+import { variantClassLabel } from '../../service/variant_models';
 
 
 
@@ -17,8 +17,7 @@ import { GeneCurationStats } from '../../service/variant_models';
   imports: [MatDividerModule, 
     CommonModule, 
     MatIconModule, 
-    MatButtonModule, 
-    MatButtonToggleModule],
+    MatButtonModule],
   templateUrl: './status.html',
   styleUrl: './status.scss'
 })
@@ -30,7 +29,7 @@ export class StatusWidget {
     notificationService = inject(NotificationService);
 
     readonly columns = Object.values(VariantClass); 
-
+    classLabel = variantClassLabel;
 
     readonly matrixRows = computed(() => {
       const list = this.statsList();
@@ -67,16 +66,11 @@ export class StatusWidget {
   async fetchData() {
     this.isLoading.set(true);
     try {
-        const data = await this.configService.fetchVariantStats();
-        if (! data) {
-             this.notificationService.showError(`Could not fetch stats.`);
-        } else {
-            this.statsList.set(data);
-        }
-         this.isLoading.set(false);
-    } catch(err) {
-        this.notificationService.showError(`Could not fetch stats: ${err}.`);
-        this.isLoading.set(false);
+      this.statsList.set(await this.configService.fetchVariantStats());
+    } catch (err) {
+      this.notificationService.showError(`Could not fetch stats: ${err}.`);
+    } finally {
+      this.isLoading.set(false);
     }
   }
 

@@ -12,15 +12,15 @@
         <div class="mini-row">
           <span class="mini-label">Curator:</span>
           <code>{{ orcidDisplay() }}</code>
-          <button class="icon-btn" (click)="setBiocuratorOrcid()" title="Update ORCID">
+          <button type="button" class="icon-btn" (click)="setBiocuratorOrcid()" title="Update ORCID" aria-label="Update ORCID">
             <span class="material-symbols-outlined">fingerprint</span>
           </button>
         </div>
 
         <div class="mini-row">
           <span class="mini-label">Path:</span>
-          <span class="path-truncate">{{ curationDirectoryDisplay() || 'None' }}</span>
-          <button class="icon-btn" (click)="onSelectFile()" title="Change Folder">
+          <span class="path-truncate" [title]="curationDirectoryDisplay()">{{ curationDirectoryDisplay() || 'None' }}</span>
+          <button type="button" class="icon-btn" (click)="onSelectFile()" title="Change Folder">
             <span class="material-symbols-outlined">folder_open</span>
           </button>
         </div>
@@ -44,7 +44,7 @@
       <div class="table-header">
       <h3 class="table-title">Existing gene curations (n={{ dataSource.data.length }})</h3>
       
-      <mat-form-field appearance="outline" class="search-bar compact-field" style="width: 180px;">
+      <mat-form-field appearance="outline" class="search-bar compact-field">
         <mat-label>Filter</mat-label>
         <input matInput (keyup)="applyFilter($event)" #input placeholder="e.g. SHH">
         <span matPrefix class="material-symbols-outlined search-icon">search</span>

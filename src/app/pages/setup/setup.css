@@ -1,282 +1,160 @@
+/* ---------- Page frame ---------- */
 .curation-container {
-  padding: 2rem;
-  max-width: 900px;
+  max-width: 1100px;
   margin: 0 auto;
-}
-
-.setup-list {
+  padding: var(--app-space-6);
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  margin-bottom: 40px;
+  gap: var(--app-space-6);
+}
+/* cancel the global "> * { margin: 5px }" rule from styles.scss */
+.curation-container > * { margin: 0; }
+
+.header-section { display: flex; align-items: flex-end; justify-content: space-between; }
+.title-group { display: flex; flex-direction: column; gap: var(--app-space-1); }
+.title-group .page-title { margin: 0; }
+.subtitle { color: var(--app-text-muted); font-size: var(--app-text-sm); }
+
+.main-layout {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: var(--app-space-6);
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .main-layout { grid-template-columns: 1fr; }
 }
 
-.setup-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 16px 20px;
-  background: white;
-  border: 1px solid #e0e0e0;
-  border-radius: 8px;
-  transition: box-shadow 0.2s;
-}
+/* ---------- Left card: curator, folder, new gene ---------- */
+.side-panel { display: flex; flex-direction: column; gap: var(--app-space-4); }
 
-.setup-row:hover {
-  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-}
-
-.row-info {
+.setup-card {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--app-space-3);
+  padding: var(--app-space-4);
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius);
+  box-shadow: var(--app-shadow-1);
+}
+
+.mini-row { display: flex; align-items: center; gap: var(--app-space-2); min-width: 0; }
+.mini-label { flex-shrink: 0; color: var(--app-text-muted); font-size: var(--app-text-sm); }
+.mini-row code {
   flex: 1;
-}
-
-.row-label {
-  font-size: 12px;
-  font-weight: 600;
-  color: #888;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-.row-value {
-  font-size: 15px;
-  color: #333;
-}
-
-.input-wrapper {
-  margin-top: 4px;
-  max-width: 300px;
-}
-
-.input-wrapper input {
-  width: 100%;
-  padding: 8px 12px;
-  border: 1px solid #ddd;
-  border-radius: 4px;
-  font-size: 14px;
-}
-
-/* Button Styling */
-.setup-button {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 16px;
-  border: 1px solid #1976d2;
-  background: white;
-  color: #1976d2;
-  border-radius: 6px;
-  cursor: pointer;
-  font-weight: 500;
-  white-space: nowrap;
-}
-
-.setup-button:hover {
-  background: #f0f7ff;
-}
-
-.setup-button.primary {
-  background: #1976d2;
-  color: white;
-}
-
-.setup-button.primary:hover {
-  background: #1565c0;
-}
-
-/* Layout for the title and search bar on one line */
-.table-header {
-  display: flex;
-  align-items: center;      /* Vertically centers the text with the input */
-  justify-content: space-between; /* Pushes title to left, search to right */
-  margin-bottom: 8px;
-  gap: 16px;                /* Minimum space between them */
-}
-
-.table-title {
-  margin: 0;                /* Remove default margins that break alignment */
-  font-size: 0.95rem;
-  font-weight: 600;
-  white-space: nowrap;      /* Prevents title from wrapping */
-}
-
-/* Narrow Search Bar */
-.compact-field {
-  width: 140px;             /* Narrow width for gene symbols */
-  min-width: 140px;
-}
-
-/* Force the Material Form Field to be shorter and more "native" */
-::ng-deep .compact-field .mat-mdc-text-field-wrapper {
-  height: 30px !important;
-  padding: 0 4px 0 8px !important; /* Tighten internal padding */
-  background-color: #fff !important;
-}
-
-/* Adjust the prefix icon size to match the small box */
-.search-icon {
-  font-size: 16px !important;
-  margin-right: 4px;
-  color: #666;
-}
-
-/* This fixes the label position in the condensed box */
-::ng-deep .compact-field .mat-mdc-form-field-flex {
-  height: 30px !important;
-  align-items: center !important;
-}
-
-::ng-deep .compact-field .mat-mdc-floating-label {
-  top: 15px !important; /* Centers label vertically */
-  font-size: 12px !important;
-}
-
-/* Table Styling Re-fix */
-.table-section h3 {
-  margin-bottom: 12px;
-  color: #444;
-}
-
-.table-wrapper {
-  background: transparent;
-  border: 1px solid #e0e0e0;
-  border-radius: 4px;
-}
-
-table {
-  width: 100%;
-}
-
-.clickable-row {
-  cursor: pointer;
-}
-
-.clickable-row:hover {
-  background-color: rgba(0, 0, 0, 0.04) !important;
-}
-
-.table-section {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.search-bar {
-  width: 100%;
-}
-
-.table-wrapper {
-  /* Set your desired height for the scroll area */
-  height: 400px; 
-  overflow: auto;
-  border: 1px solid #ddd;
-}
-
-table {
-  width: 100%;
-}
-
-/* Optional: Keep headers looking nice when scrolling */
-.mat-mdc-header-row {
-  background: white;
-}
-
-.clickable-row:hover {
-  background-color: #f5f5f5;
-  cursor: pointer;
-}
-
-/* 1. Global Typography Reset for Table */
-.mat-mdc-table {
-  /* Use the system font for a native app feel */
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
-}
-
-/* 2. Force Row Height & Remove Excess Padding */
-.mat-mdc-row {
-  height: 32px !important;       /* Much shorter rows */
-  min-height: 32px !important;
-}
-
-.mat-mdc-header-row {
-  height: 36px !important;       /* Slightly taller header */
-}
-
-/* 3. Tighten the Cells */
-.mat-mdc-cell, 
-.mat-mdc-header-cell  {
-  white-space: nowrap;
+  min-width: 0;
+  font-family: var(--app-font-mono);
+  font-size: var(--app-text-sm);
   overflow: hidden;
   text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.path-truncate {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--app-text-sm);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-/* 4. Specialized column styling */
-.path-text {
-  color: #666;
-  font-family: 'ui-monospace', 'SFMono-Regular', 'Menlo', monospace;
-  font-size: 11px !important;    /* Paths look better smaller and monospaced */
+.icon-btn {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: var(--app-radius);
+  background: transparent;
+  color: var(--app-text-muted);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
 }
+.icon-btn:hover { background: var(--app-primary-soft); color: var(--app-primary); }
+.icon-btn .material-symbols-outlined { font-size: 20px; }
 
-.create-section {
-  margin-top: 20px;       /* Separation from the 'setup-card' info */
-  padding: 16px;
-  background: #ffffff;
-  border: 1px solid #c3dafb; /* Light blue border to signal a primary area */
-  border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.05); /* Soft shadow for prominence */
-}
+hr.divider { width: 100%; border: 0; border-top: 1px solid var(--app-border); margin: var(--app-space-1) 0; }
 
+/* ---------- New curation ---------- */
+.create-section { display: flex; flex-direction: column; gap: var(--app-space-2); }
 .section-label {
-  display: block;
-  font-size: 11px;
+  font-size: var(--app-text-sm);
   font-weight: 700;
   text-transform: uppercase;
-  color: #1976d2;        /* Using color to draw the eye */
-  margin-bottom: 8px;
   letter-spacing: 0.5px;
+  color: var(--app-primary);
 }
-
-.input-group.prominent {
-  display: flex;
-  height: 36px;          /* Slightly taller than the table rows */
-  gap: 0;                /* Flush input and button */
-}
-
+.input-group.prominent { display: flex; height: 40px; }
 .gene-input {
-  flex-grow: 1;
-  padding: 0 12px;
-  border: 1px solid #ccc;
-  border-right: none;    /* Merge with button */
-  border-radius: 4px 0 0 4px;
-  font-size: 14px;
+  flex: 1;
+  min-width: 0;
+  padding: 0 var(--app-space-3);
+  border: 1px solid var(--app-border-strong);
+  border-right: none;
+  border-radius: var(--app-radius) 0 0 var(--app-radius);
+  font: inherit;
   outline: none;
-  transition: border-color 0.2s;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
-
-.gene-input:focus {
-  border-color: #1976d2;
-}
-
+.gene-input:focus { border-color: var(--app-primary); box-shadow: 0 0 0 2px var(--app-primary-soft); }
 .add-btn-prominent {
-  background: #1976d2;
-  color: white;
-  border: 1px solid #1976d2;
-  border-radius: 0 4px 4px 0;
-  padding: 0 12px;
-  cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 0 var(--app-space-3);
+  border: 1px solid var(--app-primary);
+  border-radius: 0 var(--app-radius) var(--app-radius) 0;
+  background: var(--app-primary);
+  color: var(--app-on-primary);
+  cursor: pointer;
   transition: background 0.2s;
 }
+.add-btn-prominent:hover { background: var(--app-primary-hover); }
+.add-btn-prominent .material-symbols-outlined { font-size: 20px; }
 
-.add-btn-prominent:hover {
-  background: #1565c0;
-}
+/* ---------- Table ---------- */
+.table-section { display: flex; flex-direction: column; gap: var(--app-space-2); min-width: 0; }
+.table-header { display: flex; align-items: center; justify-content: space-between; gap: var(--app-space-4); }
+.table-title { margin: 0; font-size: 0.95rem; font-weight: 600; white-space: nowrap; color: var(--app-text); }
 
-.add-btn-prominent .material-symbols-outlined {
-  font-size: 20px;
+.compact-field { width: 200px; min-width: 200px; }
+::ng-deep .compact-field .mat-mdc-text-field-wrapper {
+  height: 30px !important;
+  padding: 0 4px 0 8px !important;
+  background-color: var(--app-surface) !important;
 }
+::ng-deep .compact-field .mat-mdc-form-field-flex { height: 30px !important; align-items: center !important; }
+::ng-deep .compact-field .mat-mdc-floating-label { top: 15px !important; font-size: 12px !important; }
+.search-icon { font-size: 16px !important; margin-right: var(--app-space-1); color: var(--app-text-muted); }
+
+.table-wrapper {
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius);
+  max-height: calc(100vh - 240px);
+  min-height: 240px;
+  overflow: auto;
+}
+table { width: 100%; }
+
+.mat-mdc-header-row { height: 36px !important; }
+.mat-mdc-header-cell {
+  background: var(--app-surface-alt);
+  color: var(--app-text-muted);
+  font-weight: 600;
+}
+.mat-mdc-row { height: 36px !important; min-height: 36px !important; }
+.mat-mdc-cell, .mat-mdc-header-cell { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.clickable-row { cursor: pointer; }
+.clickable-row:hover { background-color: var(--app-primary-soft); }
+
+.path-text {
+  color: var(--app-text-muted);
+  font-family: var(--app-font-mono);
+  font-size: 11px !important;
+}
+.empty-cell { padding: var(--app-space-6); text-align: center; color: var(--app-text-muted); }

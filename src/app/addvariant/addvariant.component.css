@@ -1,35 +1,33 @@
+.mode-toggle { display: flex; justify-content: center; margin-bottom: var(--app-space-4); }
 
-.dense-field {
-  ::ng-deep .mat-mdc-form-field-subscript-wrapper {
-    display: none; /* Removes the reserved space for errors since we use dynamic sizing */
-  }
+.field-row { display: flex; align-items: flex-start; gap: var(--app-space-4); margin-bottom: var(--app-space-4); }
+.field-row.sv-row { margin-bottom: 0; }
+.field-grow   { flex: 1; min-width: 0; }
+.field-grow-2 { flex: 2; min-width: 0; }
+.field-clinvar { width: 180px; flex-shrink: 0; }
+
+mat-form-field.full { width: 100%; margin-bottom: var(--app-space-4); }
+.field-row mat-form-field.full { margin-bottom: 0; }
+
+@media (max-width: 700px) {
+  .field-row { flex-direction: column; align-items: stretch; }
+  .field-clinvar { width: 100%; }
 }
 
-.flex-row {
-  align-items: flex-start;
-}
+.btn-spinner { display: inline-block; margin-right: var(--app-space-2); vertical-align: middle; }
+button.is-validated { background: var(--app-success) !important; color: #fff !important; }
 
 .clinvar-link {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  color: #3f51b5; /* Or your primary theme color */
-  text-decoration: none;
-  font-weight: bold;
+  gap: var(--app-space-1);
   padding: 2px 6px;
-  background: rgba(63, 81, 181, 0.05);
-  border-radius: 4px;
-  transition: all 0.2s;
-
-  &:hover {
-    text-decoration: underline;
-    background: rgba(63, 81, 181, 0.1);
-  }
-
-  .link-icon {
-    font-size: 14px;
-    height: 14px;
-    width: 14px;
-    vertical-align: middle;
-  }
+  border-radius: var(--app-radius-sm);
+  background: var(--app-primary-soft);
+  color: var(--app-primary);
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s;
 }
+.clinvar-link:hover { text-decoration: underline; }
+.clinvar-link .link-icon { width: 14px; height: 14px; font-size: 14px; }

@@ -1,9 +1,9 @@
 <div class="curation-widget-container">
-  <mat-card class="p-4 transition-all duration-300" [class.bg-slate-50]="variantConfirmed()">
-    
+  <mat-card class="step-card" [class.is-done]="variantConfirmed()">
+
     @if (!variantConfirmed()) {
-      
-      <div class="mb-6 flex justify-center">
+
+      <div class="mode-toggle">
         <mat-button-toggle-group [value]="currentMode" (change)="onModeChange($event.value)" appearance="standard">
           <mat-button-toggle value="HGVS">HGVS</mat-button-toggle>
           <mat-button-toggle value="SV">SV</mat-button-toggle>
@@ -11,24 +11,20 @@
         </mat-button-toggle-group>
       </div>
 
-      <div class="flex flex-col md:flex-row gap-4 items-start mb-6">
-        
-        <div class="flex-1 w-full">
+      <div class="field-row">
+        <div class="field-grow">
           @if (currentMode !== 'SV') {
-            <mat-form-field appearance="outline" class="w-full" subscriptSizing="dynamic">
+            <mat-form-field appearance="outline" class="full" subscriptSizing="dynamic">
               <mat-label>{{ currentMode === 'HGVS' ? 'HGVS Expression' : 'Intergenic' }}</mat-label>
-              <input matInput 
-                [(ngModel)]="variant_string" 
+              <input matInput
+                [(ngModel)]="variant_string"
                 (input)="variant_string = variant_string.replace(' ', '')"
-                autofocus
-                autocapitalize="none"
-                spellcheck="false"
-                autocomplete="off"
+                autofocus autocapitalize="none" spellcheck="false" autocomplete="off"
                 placeholder="Enter variant..." />
             </mat-form-field>
           } @else {
-            <div class="flex gap-2">
-              <mat-form-field appearance="outline" class="flex-1" subscriptSizing="dynamic">
+            <div class="field-row sv-row">
+              <mat-form-field appearance="outline" class="field-grow" subscriptSizing="dynamic">
                 <mat-label>Type</mat-label>
                 <mat-select [(ngModel)]="selectedStructuralType">
                   @for (type of structuralTypes; track type.label) {
@@ -36,7 +32,7 @@
                   }
                 </mat-select>
               </mat-form-field>
-              <mat-form-field appearance="outline" class="flex-[2]" subscriptSizing="dynamic">
+              <mat-form-field appearance="outline" class="field-grow-2" subscriptSizing="dynamic">
                 <mat-label>Coordinates</mat-label>
                 <input matInput [(ngModel)]="variant_string" placeholder="Chr:Start-End" />
               </mat-form-field>
@@ -44,85 +40,62 @@
           }
         </div>
 
-        <mat-form-field appearance="outline" class="w-full md:w-[180px]" subscriptSizing="dynamic">
+        <mat-form-field appearance="outline" class="field-clinvar" subscriptSizing="dynamic">
           <mat-label>ClinVar Variation ID</mat-label>
-          <input matInput 
-                 type="number" 
-                 [(ngModel)]="clinvarId" 
-                 placeholder="Integer ID">
-        </mat-form-field>
-      </div>
-      <div class="w-full mt-4">
-        <mat-form-field appearance="outline" class="w-full" subscriptSizing="dynamic">
-          <mat-label>Variant Comment</mat-label>
-          <textarea matInput
-                    rows="2"
-                    [(ngModel)]="variantComment"
-                    placeholder="Add internal notes about this variant...">
-          </textarea>
-        </mat-form-field>
-      </div>
-       <div class="w-full mt-4">
-        <mat-form-field appearance="outline" class="w-full" subscriptSizing="dynamic">
-          <mat-label>Variant alias</mat-label>
-          <textarea matInput
-                    rows="1"
-                    [(ngModel)]="variantAlias"
-                    placeholder="alias (legacy name, short name)...">
-          </textarea>
+          <input matInput type="number" [(ngModel)]="clinvarId" placeholder="Integer ID">
         </mat-form-field>
       </div>
 
-      <div class="mt-2 flex justify-between items-center pt-4 border-t">
-        <div class="flex gap-2">
-          <button mat-raised-button 
-                  [color]="variantValidated ? 'success' : 'primary'" 
-                  (click)="handleConfirmWithWarning()"
-                  [disabled]="isSubmitting || !variant_string">
-            @if (isSubmitting) {
-              <mat-spinner diameter="20" class="inline-block mr-2"></mat-spinner>
-              Validating...
-            } @else {
-              {{ variantValidated ? 'Confirm & Continue' : 'Validate ' + currentMode }}
-            }
-          </button>
+      <mat-form-field appearance="outline" class="full" subscriptSizing="dynamic">
+        <mat-label>Variant Comment</mat-label>
+        <textarea matInput rows="2" [(ngModel)]="variantComment"
+                  placeholder="Add internal notes about this variant..."></textarea>
+      </mat-form-field>
 
-          @if (variantValidated) {
-            <button mat-button (click)="variantValidated = false">
-              <mat-icon>edit</mat-icon>Reset
-            </button>
+      <mat-form-field appearance="outline" class="full" subscriptSizing="dynamic">
+        <mat-label>Variant alias</mat-label>
+        <textarea matInput rows="1" [(ngModel)]="variantAlias"
+                  placeholder="alias (legacy name, short name)..."></textarea>
+      </mat-form-field>
+
+      <div class="step-actions">
+        <button mat-button color="warn" (click)="cancel()">Cancel</button>
+        @if (variantValidated) {
+          <button mat-button (click)="variantValidated = false"><mat-icon>edit</mat-icon> Reset</button>
+        }
+        <button mat-flat-button color="primary"
+                [class.is-validated]="variantValidated"
+                (click)="handleConfirmWithWarning()"
+                [disabled]="isSubmitting || !variant_string">
+          @if (isSubmitting) {
+            <mat-spinner diameter="20" class="btn-spinner"></mat-spinner> Validating...
+          } @else {
+            {{ variantValidated ? 'Confirm & Continue' : 'Validate ' + currentMode }}
           }
-
-          <button mat-button color="warn" (click)="cancel()">Cancel</button>
-        </div>
-      </div>
-    } @else {
-    <div class="confirmed-badge">
-        <div class="data-info">
-            <mat-icon class="success-icon">check_circle</mat-icon>
-            <strong>{{ currentMode }}:</strong>
-            <strong>{{ variant_string }}</strong>
-            @if (currentMode === 'SV') {
-                <span class="label">Class:</span>
-                <strong>{{ selectedStructuralType?.label }}</strong>
-            }
-            @if (clinvarId(); as id) {
-              <span class="label ml-2">ClinVar:</span>
-              <a [href]="clinVarUrl()" 
-                target="_blank" 
-                class="clinvar-link">
-                {{ id }}
-                <mat-icon class="link-icon">open_in_new</mat-icon>
-              </a>
-            }
-        </div>
-        <button 
-          mat-icon-button color="warn" 
-          (click)="variantConfirmed.set(false)" 
-          matTooltip="Reset Variant and Edit">
-            <mat-icon>restart_alt</mat-icon>
         </button>
-    </div>
-  }
-</mat-card>
+      </div>
+
+    } @else {
+      <div class="confirmed-badge">
+        <div class="data-info">
+          <mat-icon class="success-icon">check_circle</mat-icon>
+          <strong>{{ currentMode }}:</strong>
+          <strong>{{ variant_string }}</strong>
+          @if (currentMode === 'SV') {
+            <span class="label">Class:</span>
+            <strong>{{ selectedStructuralType?.label }}</strong>
+          }
+          @if (clinvarId(); as id) {
+            <span class="label">ClinVar:</span>
+            <a [href]="clinVarUrl()" target="_blank" class="clinvar-link">
+              {{ id }}<mat-icon class="link-icon">open_in_new</mat-icon>
+            </a>
+          }
+        </div>
+        <button mat-icon-button color="warn" (click)="variantConfirmed.set(false)" matTooltip="Reset Variant and Edit">
+          <mat-icon>restart_alt</mat-icon>
+        </button>
+      </div>
+    }
+  </mat-card>
 </div>

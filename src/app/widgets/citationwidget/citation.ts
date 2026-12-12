@@ -5,6 +5,8 @@ import { MatIconModule } from '@angular/material/icon';
 
 import { CitationEntry } from '../../service/models';
 import { NotificationService } from '../../service/notification.service';
+import { MatTooltipModule } from '@angular/material/tooltip';
+import { MatCard } from '@angular/material/card';
 
 @Component({
   selector: 'app-citation-list',
@@ -12,8 +14,10 @@ import { NotificationService } from '../../service/notification.service';
   imports: [
     CommonModule,
     MatButtonModule,
-    MatIconModule
-  ],
+    MatIconModule,
+    MatTooltipModule,
+    MatCard
+],
   templateUrl: './citation.html',
   styleUrls: ['./citation.scss']
 })

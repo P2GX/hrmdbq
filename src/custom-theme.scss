@@ -8,12 +8,18 @@
 
 html {
   @include mat.theme((
-    color: (
-      primary: mat.$azure-palette,
-      tertiary: mat.$blue-palette,
-    ),
+    color: mat.$azure-palette,
     typography: Roboto,
-    density: 0,
+    density: -1,
+  ));
+  @include mat.theme-overrides((
+    primary: #003754,
+    on-primary: #ffffff,
+    primary-container: #E5EBEE,
+    on-primary-container: #003754,
+    secondary: #EA5451,
+    tertiary: #AF1821,
+    error: #AF1821,
   ));
 }
 

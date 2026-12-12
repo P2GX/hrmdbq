@@ -67,11 +67,15 @@ export class CurationService {
     const directory = this.curationDirectory();
     if (!directory) return;
     try {
-      const files = await invoke<GeneCurationFile[]>('get_gene_curation_list', { 
-        directory: directory 
-      });
-      this._curationFileList.set([...files]);
-      this.notificationService.showSuccess(`Loaded ${files.length} curation files.`);
+      const res = await invoke<{ files: GeneCurationFile[]; failed: { path: string; error: string }[] }>(
+        'get_gene_curation_list', { directory });
+      this._curationFileList.set([...res.files]);
+      this.notificationService.showSuccess(`Loaded ${res.files.length} curation files.`);
+      if (res.failed.length) {
+        this.notificationService.showWarning(
+          `${res.failed.length} file(s) could not be read: ` +
+          res.failed.map(f => f.path.split(/[/\\]/).pop()).join(', '));
+      }
     } catch (err) {
       this.notificationService.showError(`Error scanning directory: ${err}`);
     }

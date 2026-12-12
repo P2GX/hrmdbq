@@ -7,8 +7,7 @@ use ga4ghphetools::dto::{
 
 
 use crate::{
-    dto::{citation::Citation, curation_stats::{GeneCurationStats}, nc_variant_annotation::{GeneCuration, GeneCurationFile, NcVariantAssessment}},
-    util::{gene_curation::get_path, hgnc_rest::HgncBundle, settings::HrmdbqSettings},
+    dto::{citation::Citation, curation_stats::GeneCurationStats, nc_variant_annotation::{GeneCuration, GeneCurationFile, NcVariantAssessment}}, util::{gene_curation::{ScanResult, get_path}, hgnc_rest::HgncBundle, settings::HrmdbqSettings},
 };
 
 use rfd::FileDialog;
@@ -28,7 +27,7 @@ pub fn run() {
     let initial_settings = HrmdbqSettings::load_settings();
     let mut curation_list: Vec<GeneCurationFile> = Vec::new();
     if let Ok(dir_path) = initial_settings.get_hrmd_dir() {
-        curation_list = util::gene_curation::scan_curation_directory(&dir_path);
+        curation_list = util::gene_curation::scan_curation_directory(&dir_path).files;
     }
     let app_state = AppState {
                 settings: Mutex::new(initial_settings),
@@ -153,8 +152,8 @@ async fn select_curation_directory(
     match file_path {
         Some(path) => {
             settings.set_hrmdata_path(&path)?;
-            let curation_files = crate::util::gene_curation::scan_curation_directory(&path);
-            Ok(SelectionResponse { evaluations: curation_files, path })
+            let scan = crate::util::gene_curation::scan_curation_directory(&path);
+            Ok(SelectionResponse { evaluations: scan.files, path })
         }
         None => {
             return Err(format!("Could not retrieve path to directory"));
@@ -282,29 +281,14 @@ fn save_new_curation(
 async fn get_gene_curation_list(
     directory: PathBuf,
     state: tauri::State<'_, AppState>,
-) -> Result<Vec<GeneCurationFile>, String> {
-    let mut gene_list = Vec::new();
-    let entries = std::fs::read_dir(&directory)
-        .map_err(|e| format!("Failed to read directory: {}", e))?;
-
-    for entry in entries.flatten() {
-        let path = entry.path();
-        if path.is_file() && path.extension().and_then(|s| s.to_str()) == Some("json") {
-            if let Ok(content) = std::fs::read_to_string(&path) {
-                if let Ok(curation) = serde_json::from_str::<GeneCuration>(&content) {
-                    gene_list.push(GeneCurationFile {
-                        gene_symbol: curation.gene_data.symbol,
-                        file: path,
-                    });
-                }
-            }
-        }
+) -> Result<ScanResult, String> {
+     if !directory.is_dir() {
+        return Err(format!("Not a directory: {}", directory.display()));
     }
-    gene_list.sort_by(|a, b| a.gene_symbol.to_lowercase().cmp(&b.gene_symbol.to_lowercase()));
+    let scan = crate::util::gene_curation::scan_curation_directory(&directory);
     let mut state_list = state.gene_list.lock().map_err(|_| "State lock poisoned")?;
-    *state_list = gene_list.clone();
-
-    Ok(gene_list)
+    *state_list = scan.files.clone();      // state only holds the files that parsed
+    Ok(scan)                               // the caller also gets the failed ones
 }
 
 

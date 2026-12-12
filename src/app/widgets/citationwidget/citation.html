@@ -1,26 +1,31 @@
 @if (!stepComplete()) {
-<div>
-  <h3>Citations ({{ citations().length }})</h3>
+  <mat-card class="step-card">
+    <h3 class="step-title"><mat-icon>menu_book</mat-icon> Citations ({{ citations().length }})</h3>
 
-  @for (c of citations(); track $index) {
-    <div>
-      <strong>{{ c.citation.title || c.citation.pmid }}</strong>
-      <span> | Seg: {{ c.cosegregationEvidence }}</span>
-      <span> | Pheno: {{ c.phenotypicEvidence }}</span>
+    @for (c of citations(); track $index) {
+      <div class="citation-row">
+        <div class="citation-main">
+          <strong class="citation-title">{{ c.citation.title || c.citation.pmid }}</strong>
+          <span class="citation-meta">
+            PMID {{ c.citation.pmid }} · Seg: {{ c.cosegregationEvidence }} · Pheno: {{ c.phenotypicEvidence }}
+          </span>
+        </div>
+        <button mat-icon-button (click)="onEdit($index)" matTooltip="Edit citation">
+          <mat-icon>edit</mat-icon>
+        </button>
+        <button mat-icon-button color="warn" (click)="onDelete($index)" matTooltip="Delete citation">
+          <mat-icon>delete_outline</mat-icon>
+        </button>
+      </div>
+    } @empty {
+      <p class="muted">No citations yet.</p>
+    }
 
-      <button (click)="  onEdit($index)">Edit</button>
-      <button (click)="onDelete($index)">Delete</button>
+    <div class="step-actions">
+      <button mat-stroked-button (click)="onAdd()"><mat-icon>add</mat-icon> Add citation</button>
+      <button mat-flat-button color="primary" (click)="onFinish()">Finish</button>
     </div>
-  }
-
-  <button class="btn-action" (click)="onAdd()">
-    <span>➕</span> Add Citation
-  </button>
-
-  <button class="btn-action primary" (click)="onFinish()">
-    Finish
-  </button>
-</div>
+  </mat-card>
 } @else {
     <div class="confirmed-badge">
     <div class="data-info">

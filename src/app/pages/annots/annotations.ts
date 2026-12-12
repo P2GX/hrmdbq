@@ -16,7 +16,8 @@ import { MatCardModule } from "@angular/material/card";
 import { NoteDialogComponent } from '../../widgets/notedialog';
 import { Router } from '@angular/router';
 import { MatExpansionModule } from '@angular/material/expansion';
-
+import { MatButtonModule } from '@angular/material/button';
+import { MatTooltipModule } from '@angular/material/tooltip';
 
 
 @Component({
@@ -30,7 +31,9 @@ import { MatExpansionModule } from '@angular/material/expansion';
     MatTableModule,
     MatIconModule,
     MatSelectModule,
-    MatCardModule
+    MatCardModule,
+    MatButtonModule,
+  MatTooltipModule,
 ],
   templateUrl: './annotations.html',
   styleUrl: './annotations.css'
@@ -47,6 +50,13 @@ export class AnnotationTable implements OnInit {
 
     displayedColumns: string[] = ['label', 'category', 'alias', 'actions'];
     editingVariant = signal<NcVariantAssessment | null>(null);
+
+    readonly categoryLabels: Record<string, string> = {
+      utr5: "5' UTR", utr3: "3' UTR", microRNA: 'microRNA', lncRNA: 'lncRNA',
+      tRNA: 'tRNA', snRNA: 'snRNA', snoRNA: 'snoRNA', ICR: 'ICR',
+      promoter: 'Promoter', enhancer: 'Enhancer',
+      multiGene: 'Multi-gene', ThreePrimeFlanking: "3' flanking",
+    };
 
     readonly dataSource = new MatTableDataSource<NcVariantAssessment>([]);
 

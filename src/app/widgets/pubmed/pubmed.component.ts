@@ -6,11 +6,12 @@ import { Citation } from '../../service/models';
 import { MatInputModule } from "@angular/material/input";
 import { MatProgressSpinnerModule } from "@angular/material/progress-spinner";
 import { MatIconModule } from "@angular/material/icon";
+import { MatButtonModule } from '@angular/material/button';
 
 @Component({
   selector: 'app-pubmed',
   standalone: true,
-  imports: [CommonModule, FormsModule, MatInputModule, MatProgressSpinnerModule, MatIconModule],
+  imports: [CommonModule, FormsModule, MatInputModule, MatProgressSpinnerModule, MatIconModule, MatButtonModule],
   templateUrl: './pubmed.component.html',
   styleUrls: ['./pubmed.component.css']
 })
