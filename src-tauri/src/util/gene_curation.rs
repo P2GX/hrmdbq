@@ -49,7 +49,5 @@ pub fn save_gene_curation(
         .map_err(|e| format!("Failed to serialize GeneCuration: {}", e))?;
     fs::write(path, json_contents)
         .map_err(|e| format!("Failed to write file to {:?}: {}", path, e))?;
-
-    println!("Successfully saved GeneCuration to {:?}", path);
     Ok(())
 }

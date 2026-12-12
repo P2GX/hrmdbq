@@ -233,7 +233,6 @@ fn serialize_gene_curation(
     curation: GeneCuration
 ) -> Result<(), String> {
     let gene_symbol = curation.get_symbol().to_string();
-    eprintln!("SERIALIZE GENE CURATION symbol={}" ,gene_symbol);
     let guard = state.gene_list
         .lock()
         .map_err(|_| "Failed to lock mutex".to_string())?;
