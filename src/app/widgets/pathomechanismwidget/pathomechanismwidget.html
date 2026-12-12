@@ -29,55 +29,6 @@
       </button>
     </div>
   </mat-card>
-  <mat-card class="p-6 border-t-4 border-t-purple-500 shadow-md">
-    <h2 class="text-lg font-bold text-slate-800 mb-4 flex items-center gap-2">
-      <mat-icon class="text-purple-500">science</mat-icon>
-      Pathomechanism(s)
-    </h2>
-
-    <section class="mb-6">
-      <div class="space-y-6 animate-in">
-        @for (group of filteredGroups(); track group.label) {
-          <div class="patho-section" [class.is-suggested]="group.label === activeGroupLabel()">
-            <div class="flex items-center gap-2 mb-3">
-              <mat-icon [class.text-purple-500]="group.label === activeGroupLabel()" class="text-slate-300 !text-sm">
-                {{ group.icon }}
-              </mat-icon>
-              <span class="text-xs font-bold" [class.text-purple-700]="group.label === activeGroupLabel()" [class.text-slate-600]="group.label !== activeGroupLabel()">
-                {{ group.label }}
-                @if(group.label === activeGroupLabel()) {
-                  <span class="ml-2 text-[9px] bg-purple-100 text-purple-600 px-1.5 py-0.5 rounded-full uppercase">Suggested</span>
-                }
-              </span>
-            </div>
-            
-            <div class="patho-grid">
-              @for (pm of group.options; track pm) {
-                <button type="button" 
-                        class="patho-badge" 
-                        [class.is-selected]="pathomechanisms().includes(pm)"
-                        (click)="togglePathomechanism(pm)">
-                  <span class="truncate">{{ getPathoLabel(pm) }}</span>
-                  <mat-icon class="scale-75">
-                    {{ pathomechanisms().includes(pm) ? 'check_circle' : 'add_circle_outline' }}
-                  </mat-icon>
-                </button>
-              }
-            </div>
-          </div>
-        }
-      </div>
-    </section>
-
-    <div class="flex justify-end pt-4 border-t border-slate-100">
-      <button mat-flat-button 
-              color="primary" 
-              [disabled]="pathomechanisms().length === 0"
-              (click)="confirmSelection()">
-        Confirm {{ pathomechanisms().length }} Selection(s)
-      </button>
-    </div>
-  </mat-card>
 } @else {
   <div class="confirmed-badge">
     <div class="data-info">

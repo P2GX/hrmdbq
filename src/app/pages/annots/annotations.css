@@ -151,3 +151,26 @@ table { width: 100%; }
 }
 .no-workspace-state h2 { margin: 0; }
 .no-workspace-state mat-icon { font-size: 40px; width: 40px; height: 40px; }
+
+.section-title {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--app-text);
+}
+
+.new-curation-btn {
+  height: 40px;
+  padding: 0 var(--app-space-4) 0 var(--app-space-3);
+  border-radius: var(--app-radius-pill);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  box-shadow: var(--app-shadow-1);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+.new-curation-btn:hover {
+  box-shadow: var(--app-shadow-2);
+  transform: translateY(-1px);
+}
+.new-curation-btn:active { transform: none; }
+.new-curation-btn mat-icon { margin-right: var(--app-space-1); }
