@@ -129,7 +129,18 @@ export class CurationWidget implements OnInit {
     this.notificationService.showSuccess(`Retrieved HGNC data for ${this.geneData()?.symbol}`)
   }
 
+  // check if we already have curated this variant before saving it!
   onVariantStepComplete(variantAccepted: NcVariantBundle) {
+    const dup = this.curationService.findDuplicate(
+    variantAccepted.ncvariant,
+        this.isEditMode() ? this.editingId() : null
+      );
+      if (dup) {
+        this.notificationService.showError(
+          'This variant is already in the curation. Open it from the Annotations page to edit it.'
+        );
+        return;
+      }
     this.ncVariantBundle.set(variantAccepted);
     this.updateStep(3); 
   }
@@ -236,6 +247,12 @@ onAddCitation() {
        this.notificationService.showError("Cannot save without variant data");
       return;
     }
+    const editMode = this.isEditMode();
+    const editId = this.editingId();
+    if (this.curationService.findDuplicate(variantBundle.ncvariant, editMode ? editId : null)) {
+      this.notificationService.showError('Cannot save: this variant already exists in the curation.');
+      return;
+    }
     const pathomechanism = this.pathomechanisms();
     if (! pathomechanism) {
       this.notificationService.showError("Cannot save without variant pathomechanism");
@@ -256,8 +273,7 @@ onAddCitation() {
     }
     const curation = this.configService.createCurationEvent(currentOrcid);
 
-    const editMode = this.isEditMode();
-    const editId = this.editingId();
+   
     let assessId = String(crypto.randomUUID());
     if (editMode && editId) {
       assessId = editId;

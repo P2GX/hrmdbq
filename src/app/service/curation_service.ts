@@ -1,6 +1,6 @@
 import { Injectable, signal, computed, inject, NgZone } from '@angular/core';
 import { invoke } from '@tauri-apps/api/core';
-import { GeneCuration, GeneCurationFile, GeneNote, HgncBundle, HrmdbqSettings, NcVariantAssessment, PUBLISHED, WebResource } from './models';
+import { GeneCuration, GeneCurationFile, GeneNote, HgncBundle, HrmdbqSettings, NcVariant, NcVariantAssessment, PUBLISHED, WebResource } from './models';
 import { NotificationService } from './notification.service';
 import { ConfigService } from './configService';
 
@@ -273,5 +273,21 @@ export class CurationService {
   setPublished(id: string): void {
     const assess = this._currentCuration()?.annotations.find(a => a.id === id);
     if (assess) this.upsertVariant({ ...assess, evidenceBasis: PUBLISHED });
+  }
+
+  private static keyOf(v: NcVariant): string | undefined {
+    if ('hgvs' in v) return v.hgvs.variantKey;
+    if ('structural' in v) return v.structural.variantKey;
+    if ('intergenic' in v) return v.intergenic.variantKey;
+    return undefined;
+  }
+
+  /** Returns the existing annotation with the same variant, ignoring `excludeId` (the one being edited). */
+  findDuplicate(variant: NcVariant, excludeId?: string | null): NcVariantAssessment | undefined {
+    const key = CurationService.keyOf(variant);
+    if (!key) return undefined;
+    return this._currentCuration()?.annotations.find(
+      a => a.id !== excludeId && CurationService.keyOf(a.variantCoordinates) === key
+    );
   }
 }
