@@ -84,6 +84,7 @@ export class AddVariantComponent {
   variantValidated = false;
   isSubmitting = false;
   clinvarId = signal<number|undefined>(undefined);
+  clinvarText = signal('');
   variantComment = signal<string|undefined>(undefined);
   variantAlias = signal<string|undefined>(undefined);
   /* If the current variant was HGVS and was validated, this variant is non-null */
@@ -101,7 +102,15 @@ export class AddVariantComponent {
     } else {
       return '';
     }
-  })
+  });
+
+  clinvarError = computed(() => {
+    const t = this.clinvarText().trim();
+    if (t === '') return null;
+    if (!/^\d+$/.test(t)) return 'ClinVar Variation ID must be a whole number (digits only).';
+    if (!Number.isSafeInteger(Number(t))) return 'ClinVar Variation ID is too large.';
+    return null;
+  });
 
   constructor() {
      effect(() => {
@@ -110,6 +119,7 @@ export class AddVariantComponent {
         const varId = initial.clinvarId;
         if (varId) {
           this.clinvarId.set(varId);
+          this.clinvarText.set(varId != null ? String(varId) : '');
         }
         const comment = initial.comment;
         if (comment) {
@@ -137,6 +147,13 @@ export class AddVariantComponent {
         this.variantConfirmed.set(true);
       }
     })
+  }
+
+
+  onClinvarText(value: string): void {
+    this.clinvarText.set(value);
+    const t = value.trim();
+    this.clinvarId.set(this.clinvarError() === null && t !== '' ? Number(t) : undefined);
   }
 
   async handleAction() {
@@ -174,6 +191,10 @@ export class AddVariantComponent {
   confirm(): void {
     if (!this.variant_string?.trim()) {
       this.notificationService.showError("Please enter a variant string.");
+      return;
+    }
+    if (this.clinvarError()) {
+      this.notificationService.showError(this.clinvarError()!);
       return;
     }
    
@@ -439,7 +460,7 @@ export class AddVariantComponent {
     console.log("handleConfirmWithWarning")
     // If the string is validated and we are moving to the next step
     if (this.variantValidated) {
-      if (!this.clinvarId) {
+      if (!this.clinvarId()) {
         const proceedWithoutClinVar = confirm(
           "No ClinVar ID entered. Are you sure this variant is not in ClinVar?"
         );

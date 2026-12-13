@@ -31,3 +31,4 @@ button.is-validated { background: var(--app-success) !important; color: #fff !im
 }
 .clinvar-link:hover { text-decoration: underline; }
 .clinvar-link .link-icon { width: 14px; height: 14px; font-size: 14px; }
+.field-error { color: var(--app-danger); }

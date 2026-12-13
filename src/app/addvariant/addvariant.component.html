@@ -42,7 +42,13 @@
 
         <mat-form-field appearance="outline" class="field-clinvar" subscriptSizing="dynamic">
           <mat-label>ClinVar Variation ID</mat-label>
-          <input matInput type="number" [(ngModel)]="clinvarId" placeholder="Integer ID">
+          <input matInput type="text" inputmode="numeric" autocomplete="off"
+                [ngModel]="clinvarText()"
+                (ngModelChange)="onClinvarText($event)"
+                placeholder="e.g. 3370291">
+          @if (clinvarError(); as err) {
+            <mat-hint class="field-error">{{ err }}</mat-hint>
+          }
         </mat-form-field>
       </div>
 
