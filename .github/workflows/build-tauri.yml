@@ -49,7 +49,7 @@ jobs:
       # 2. Install Dependencies
       # ------------------------------------
       - name: Install dependencies
-        run: npm install
+        run: npm ci
 
       # ------------------------------------
       # 3. Build Frontend (Angular / React / etc.)
