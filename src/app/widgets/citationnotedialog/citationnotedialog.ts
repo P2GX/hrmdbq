@@ -11,14 +11,10 @@ import { TextFieldModule } from '@angular/cdk/text-field';
   imports: [MatDialogModule, FormsModule, MatFormFieldModule, MatInputModule, MatButtonModule, TextFieldModule],
   template: `
     <h2 mat-dialog-title>Citation note</h2>
-    <mat-dialog-content>
-      <mat-form-field appearance="outline" style="width: 560px; max-width: 80vw; margin-top: 8px;">
+    <mat-dialog-content class="note-content">
+      <mat-form-field appearance="outline" class="note-field">
         <mat-label>Note</mat-label>
-        <textarea matInput
-                  [(ngModel)]="text"
-                  cdkTextareaAutosize
-                  cdkAutosizeMinRows="10"
-                  cdkAutosizeMaxRows="25"
+        <textarea matInput [(ngModel)]="text" rows="14"
                   placeholder="Describe how this paper supports the variant..."></textarea>
       </mat-form-field>
     </mat-dialog-content>
@@ -26,7 +22,12 @@ import { TextFieldModule } from '@angular/cdk/text-field';
       <button mat-button (click)="ref.close()">Cancel</button>
       <button mat-flat-button color="primary" (click)="ref.close(text)">Done</button>
     </mat-dialog-actions>
-  `
+  `,
+  styles: [`
+  .note-content { overflow: visible; padding-top: 8px; }
+  .note-field { width: 100%; }
+  .note-field textarea { resize: vertical; }
+`]
 })
 export class CitationNoteDialogComponent {
   ref = inject(MatDialogRef<CitationNoteDialogComponent>);

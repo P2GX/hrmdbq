@@ -10,6 +10,7 @@ import { PubmedComponent } from "../pubmed/pubmed.component";
 import { MatIconModule } from "@angular/material/icon";
 import { MatDialog } from '@angular/material/dialog';
 import { CitationNoteDialogComponent } from '../citationnotedialog/citationnotedialog';
+import { MatTooltipModule } from '@angular/material/tooltip';
 
 
 
@@ -24,6 +25,7 @@ import { CitationNoteDialogComponent } from '../citationnotedialog/citationnoted
     MatButtonModule,
     MatSelectModule,
     MatInputModule,
+    MatTooltipModule,
     PubmedComponent,
     MatIconModule
 ],
@@ -90,7 +92,12 @@ export class CitationFormComponent {
 
     editNote() {
         this.dialog
-            .open(CitationNoteDialogComponent, { data: { note: this.working.note ?? '' }, autoFocus: 'textarea' })
+            .open(CitationNoteDialogComponent, { 
+                data: { note: this.working.note ?? '' }, 
+                width: '760px',
+                maxWidth: '92wv',
+                panelClass: 'not-dialog-panel',
+                autoFocus: 'textarea' })
             .afterClosed()
             .subscribe(result => {
             if (result !== undefined) this.working.note = result;

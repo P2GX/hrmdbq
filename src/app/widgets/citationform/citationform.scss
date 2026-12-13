@@ -64,3 +64,19 @@
 .segment-btn + .segment-btn { border-left: 1px solid var(--app-border); }
 .segment-btn:hover:not(.active) { background: var(--app-surface-alt); }
 .segment-btn.active { background: var(--app-primary); color: var(--app-on-primary); }
+
+.note-action {
+  display: flex;
+  align-items: center;
+  gap: var(--app-space-3);
+  min-width: 0;
+}
+.note-preview {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--app-text-muted);
+  font-size: 0.85rem;
+}

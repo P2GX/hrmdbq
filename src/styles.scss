@@ -270,3 +270,8 @@ body { margin: 0; font-family: "Trebuchet MS", Trebuchet, sans-serif; -webkit-fo
   from { opacity: 0; transform: translateY(-5px); }
   to   { opacity: 1; transform: translateY(0); }
 }
+
+.note-dialog-panel .mat-mdc-dialog-surface {
+  border: 2px solid #000;
+  border-radius: var(--app-radius-md, 12px);
+}

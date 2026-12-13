@@ -1,16 +1,15 @@
 <div class="citation-form">
   <div class="form-top">
     <app-pubmed (citationRetrieved)="onCitationReceived($event)"></app-pubmed>
-    <mat-form-field appearance="outline" class="dense-field" subscriptSizing="dynamic">
-    <mat-label>Note</mat-label>
-      <input matInput readonly
-            [value]="working.note ?? ''"
-            placeholder="Click to add a note..."
-            (click)="editNote()">
-      <button mat-icon-button matSuffix type="button" (click)="editNote()" aria-label="Edit note">
+    <div class="note-action">
+      <button mat-stroked-button type="button" (click)="editNote()">
         <mat-icon>edit_note</mat-icon>
+        {{ working.note ? 'Edit note' : 'Add note' }}
       </button>
-    </mat-form-field>
+      @if (working.note) {
+        <span class="note-preview" [matTooltip]="working.note">{{ working.note }}</span>
+      }
+    </div>
   </div>
 
   @if (working.citation.title) {
