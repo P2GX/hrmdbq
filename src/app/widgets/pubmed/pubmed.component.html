@@ -18,7 +18,9 @@
         @if (isLoading()) {
           <mat-spinner diameter="20"></mat-spinner><span>Searching...</span>
         } @else {
-          <mat-icon>search</mat-icon><span>Retrieve</span>
+          <ng-container>
+            <mat-icon>search</mat-icon><span>Retrieve</span>
+          </ng-container>
         }
       </button>
     </div>
