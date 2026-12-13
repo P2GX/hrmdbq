@@ -23,6 +23,11 @@
 
     <div class="step-actions">
       <button mat-stroked-button (click)="onAdd()"><mat-icon>add</mat-icon> Add citation</button>
+      @if (citations().length === 0) {
+        <button mat-stroked-button type="button" (click)="onNoPublication()">
+          No PMID (ClinVar only)
+        </button>
+      }
       <button mat-flat-button color="primary" (click)="onFinish()">Finish</button>
     </div>
   </mat-card>

@@ -28,6 +28,7 @@ export class CitationListComponent {
   edit = output<{ index: number; entry: CitationEntry }>();
   delete = output<number>();
   stepComplete = signal<boolean>(false);
+  noPublication = output<void>();
   citationsComplete = output<CitationEntry[]>();
 
   citationDisplay = computed(() => {
@@ -44,23 +45,23 @@ export class CitationListComponent {
     this.add.emit();
   }
 
-  // 🔹 Trigger edit flow
   onEdit(index: number) {
     const entry = this.citations()[index];
     this.edit.emit({ index, entry });
   }
 
-  // 🔹 Trigger delete
+  onNoPublication(): void {
+  this.noPublication.emit();
+}
+
   onDelete(index: number) {
     this.delete.emit(index);
   }
 
-  // 🔹 Optional helper for display
   trackByIndex(index: number): number {
     return index;
   }
 
-  // 🔹 Optional: safe display helpers
   getCitationLabel(entry: CitationEntry): string {
     if (!entry?.citation) return 'Unknown citation';
 

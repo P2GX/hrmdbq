@@ -1,7 +1,8 @@
 import { Injectable, signal, computed, inject, NgZone } from '@angular/core';
 import { invoke } from '@tauri-apps/api/core';
-import { GeneCuration, GeneCurationFile, GeneNote, HgncBundle, HrmdbqSettings, NcVariantAssessment, WebResource } from './models';
+import { GeneCuration, GeneCurationFile, GeneNote, HgncBundle, HrmdbqSettings, NcVariantAssessment, PUBLISHED, WebResource } from './models';
 import { NotificationService } from './notification.service';
+import { ConfigService } from './configService';
 
 
 @Injectable({
@@ -11,6 +12,7 @@ export class CurationService {
 
   private ngZone = inject(NgZone);
   private notificationService = inject(NotificationService);
+  private configService = inject(ConfigService);
 
   private _curationDirectory = signal<string>('');
   readonly curationDirectory = this._curationDirectory.asReadonly();
@@ -248,5 +250,28 @@ export class CurationService {
      this.ngZone.run(() => {
         //this._variants.set([]);
       });
+  }
+
+  setClinvarOnly(id: string): void {
+    const assess = this._currentCuration()?.annotations.find(a => a.id === id);
+    if (!assess) return;
+    if (!assess.variationId) {
+      this.notificationService.showError('Add the ClinVar variation ID first.');
+      return;
+    }
+    const orcid = this.configService.getOrcid();
+    if (!orcid) {
+      this.notificationService.showError('Set your ORCID on the Setup page first.');
+      return;
+    }
+    this.upsertVariant({
+      ...assess,
+      evidenceBasis: { kind: 'clinvarOnly', checked: this.configService.createCurationEvent(orcid) },
+    });
+  }
+
+  setPublished(id: string): void {
+    const assess = this._currentCuration()?.annotations.find(a => a.id === id);
+    if (assess) this.upsertVariant({ ...assess, evidenceBasis: PUBLISHED });
   }
 }

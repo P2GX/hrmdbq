@@ -2,7 +2,7 @@ import { Component, inject, OnInit, signal } from '@angular/core';
 import { MatDividerModule } from '@angular/material/divider';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { NcVariantAssessment, Pathomechanism, VariantClass, VariantKind } from '../../service/models';
+import { EvidenceBasis, NcVariantAssessment, Pathomechanism, PUBLISHED, VariantClass, VariantKind } from '../../service/models';
 import { AddVariantComponent, NcVariantBundle } from '../../addvariant/addvariant.component';
 import { NotificationService } from '../../service/notification.service';
 import { GeneStepResult, GeneCurationWidget } from '../../widgets/genecuration/genesymbolcuration';
@@ -57,6 +57,7 @@ export class CurationWidget implements OnInit {
   geneData = signal<GeneStepResult | null>(null);
   variantClass = signal<VariantClass | null>(null);
   pathomechanisms = signal<Pathomechanism[]>([]);
+  evidenceBasis = signal<EvidenceBasis>(PUBLISHED);
   citations = signal<CitationEntry[]>([]);
   currentCitation = signal<CitationEntry | null>(null);
   editIndex = signal<number | null>(null);
@@ -91,6 +92,7 @@ export class CurationWidget implements OnInit {
     this.variantClass.set(assessment.variantCategory);
     this.pathomechanisms.set(assessment.pathomechanisms);
     this.citations.set(assessment.citation);
+    this.evidenceBasis.set(assessment.evidenceBasis ?? PUBLISHED);
     this.currentStep.set(5);
   }
 
@@ -242,8 +244,9 @@ onAddCitation() {
 
   
     const citations = this.citations();
-    if (! citations || citations.length === 0 ) {
-       this.notificationService.showError("Cannot save without citation");
+    const clinVarOnly = this.evidenceBasis().kind === 'clinvarOnly';
+    if (!clinVarOnly && (! citations || citations.length === 0)) {
+       this.notificationService.showError("Cannot save without citation/marking as clinvar only");
       return;
     }
     const currentOrcid = this.configService.getOrcid();
@@ -267,6 +270,7 @@ onAddCitation() {
       pathomechanisms: pathomechanism,
       citation: citations,
       biocuration: [curation],
+      evidenceBasis: citations.length > 0 ? PUBLISHED : this.evidenceBasis(),
     };
     const clinVarId = variantBundle.clinvarId;
     if (clinVarId) {
@@ -290,6 +294,24 @@ onAddCitation() {
     } catch (err) {
         this.notificationService.showError(`Save failed: ${err}`);
     }
+  }
+
+  onClinvarOnly() {
+    const orcid = this.configService.getOrcid();
+    if (!orcid) {
+      this.notificationService.showError('Set your ORCID on the Setup page first.');
+      return;
+    }
+    if (!this.ncVariantBundle()?.clinvarId) {
+      this.notificationService.showError('Add the ClinVar variation ID first.');
+      return;
+    }
+    this.citations.set([]);
+    this.evidenceBasis.set({
+      kind: 'clinvarOnly',
+      checked: this.configService.createCurationEvent(orcid),
+    });
+    this.finishCitationStep();
   }
 
 

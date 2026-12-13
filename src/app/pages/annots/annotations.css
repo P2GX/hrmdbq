@@ -174,3 +174,15 @@ table { width: 100%; }
 }
 .new-curation-btn:active { transform: none; }
 .new-curation-btn mat-icon { margin-right: var(--app-space-1); }
+
+.evidence-badge {
+  margin-left: var(--app-space-2);
+  padding: 2px 8px;
+  border-radius: var(--app-radius-pill);
+  background: var(--app-warning-soft);
+  color: var(--app-warning);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.clinvar-only-row { background: var(--app-warning-soft); }

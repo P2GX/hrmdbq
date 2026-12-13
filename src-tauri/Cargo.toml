@@ -1,6 +1,6 @@
 [package]
 name = "hrmdbq"
-version = "0.1.51"
+version = "0.2.1"
 description = "Curation of non-coding variant pathomechanism"
 authors = ["Peter Robinson"]
 edition = "2021"

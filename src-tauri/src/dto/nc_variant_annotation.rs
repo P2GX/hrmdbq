@@ -8,6 +8,17 @@ use ga4ghphetools::dto::{
 use serde::{Deserialize, Serialize};
 
 
+#[derive(Clone, Debug, Default, Deserialize, Serialize, PartialEq, Eq)]
+#[serde(tag = "kind", rename_all = "camelCase")]
+pub enum EvidenceBasis {
+    /// at least one publication supports the variant
+    #[default]
+    Published,
+    /// No publication; only a database/lab submission (e.g. ClinVar).
+    /// `checked` records who last verified this, and when.
+    ClinvarOnly { checked: CurationEvent },
+}
+
 #[derive(Clone, Debug, Deserialize, Hash, Serialize, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
 pub enum VariantClass {
@@ -221,7 +232,7 @@ impl PartialEq for NcVariant {
 
 
 
-#[derive(Clone, Debug, Deserialize, Serialize)]
+#[derive(Clone, Debug, Deserialize, Serialize, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
 pub struct CurationEvent {
     /// ORCID identifier of the curator
@@ -278,6 +289,8 @@ pub struct NcVariantAssessment {
     pub citation: Vec<CitationEntry>,
     /// ORCID id of curation and time of curation(s)
     pub biocuration: Vec<CurationEvent>,
+    #[serde(default)]
+    pub evidence_basis: EvidenceBasis,
 }
 
 

@@ -10,6 +10,7 @@ export interface NcVariantAssessment {
   alias?: string;
   citation: CitationEntry[];
   biocuration: CurationEvent[];
+  evidenceBasis: EvidenceBasis;
 }
 
 
@@ -143,7 +144,11 @@ export const PATHOMECHANISM_LABELS: Record<Pathomechanism, string> = {
 };
 
 
+export type EvidenceBasis =
+  | { kind: 'published' }
+  | { kind: 'clinvarOnly'; checked: CurationEvent };
 
+export const PUBLISHED: EvidenceBasis = { kind: 'published' };
 
 export enum EvidenceLevel {
     yes = 'yes',
