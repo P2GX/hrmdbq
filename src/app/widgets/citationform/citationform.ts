@@ -1,4 +1,4 @@
-import { Component, input, output, effect, computed } from '@angular/core';
+import { Component, input, output, effect, computed, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
@@ -8,6 +8,8 @@ import { MatInputModule } from '@angular/material/input';
 import { CitationEntry, EvidenceLevel, Citation } from '../../service/models';
 import { PubmedComponent } from "../pubmed/pubmed.component";
 import { MatIconModule } from "@angular/material/icon";
+import { MatDialog } from '@angular/material/dialog';
+import { CitationNoteDialogComponent } from '../citationnotedialog/citationnotedialog';
 
 
 
@@ -34,7 +36,7 @@ export class CitationFormComponent {
     saveCitationEntry = output<CitationEntry>();
     cancel = output<void>();
     working: CitationEntry = this.createEmpty();
-   
+    private dialog = inject(MatDialog);
 
     readyToSave = computed(() => {
         return this.working !== null 
@@ -84,6 +86,15 @@ export class CitationFormComponent {
 
     onCitationReceived(newCitation: Citation) {
         this.working.citation = newCitation;
+    }
+
+    editNote() {
+        this.dialog
+            .open(CitationNoteDialogComponent, { data: { note: this.working.note ?? '' }, autoFocus: 'textarea' })
+            .afterClosed()
+            .subscribe(result => {
+            if (result !== undefined) this.working.note = result;
+            });
     }
 
   onCancel() {
