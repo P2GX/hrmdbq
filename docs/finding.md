@@ -33,6 +33,7 @@ If you have found one pathogenic variant in the 5' UTR of a gene, say *POMC*, th
     POMC mutation UTR PMID
 
 Searches like this will often lead to articles in PubMed that contain pathogenic variants in the UTR of the gene in question.
+AI tools such as Claude are becoming very useful for such searches.
 
 
 ## Cited by

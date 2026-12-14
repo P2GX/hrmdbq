@@ -47,3 +47,9 @@ We enter the gene symbol and retrieve HGNC identifier and MANE transcript using 
 Click on save.
 - This brings us to the table, where we see the entry. 
 - We can serialize to a JSON file.
+
+
+## ClinVar
+
+We can also curate pathogenic or likely pathogenic variants (P/LP) listed as such in ClinVar.
+To do so, be sure to enter the ClinVar variant id and click the ClinVar only button instead of the PMID button.

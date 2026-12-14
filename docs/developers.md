@@ -3,16 +3,20 @@
 
 This page explains the release process whereby installers are added to a Release on the project GitHub page.
 
-Following an important update, increment the Application version (we are using the same version number in Cargo.toml and package.json and tauri.conf.json).
-The version number will be something like 0.5.12. 
-The ``npm version patch`` script will increment patch version in Cargo.toml and ``package.json`` and create the tag. You will see the new
-tag version on the shell. Use this (adjust ``v.0.5.???``) to push to origin. This will trigger a new release. 
+Following an important update, increment the Application version in these files:
+
+* Cargo.toml
+* tauri.conf.json
+* package.json 
+
+Now tag the version (e.g., if the version was 0.2.8, the tag is v0.2.8)
+and push to origin. This will trigger a new release. 
 
 ```bash
 git add .
 git commit -m "<whatever>"
-npm version patch  
-git push origin <tag>
+git tag v<whatever>
+git push origin v<whatever>
 ```
 
 (e.g., `git push origin v0.5.129`)
